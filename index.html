@@ -32,10 +32,12 @@ h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#ffd2a8 60%,var(--
 .sec span{font-size:12.5px;color:var(--mut)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .grid.small{grid-template-columns:repeat(4,1fr);margin-top:24px}
-.win{position:relative;display:flex;flex-direction:column;background:var(--card);color:var(--cink);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;opacity:0;transform:translateY(18px);animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}
-a.win:hover{transform:translateY(-6px);box-shadow:0 28px 60px -20px rgba(0,0,0,.75),0 0 0 2px var(--c)}
+.win{position:relative;display:flex;flex-direction:column;background:var(--card);color:var(--cink);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;animation:in .7s cubic-bezier(.2,.8,.2,1) both;will-change:transform}
+a.win:hover,a.win:focus-visible{z-index:2;transform:translateY(-10px) scale(1.045);box-shadow:0 34px 70px -22px rgba(0,0,0,.8),0 0 0 2px var(--c),0 0 46px -6px color-mix(in srgb,var(--c) 55%,transparent)}
+.win .art>*{transition:transform .5s cubic-bezier(.2,.8,.2,1)}a.win:hover .art>*{transform:scale(1.06)}
+.win:not(a):hover{transform:translateY(-4px)}
 a.win:focus-visible{outline:3px solid var(--org2);outline-offset:3px}
-@keyframes in{to{opacity:1;transform:none}}
+@keyframes in{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 .bar{display:flex;align-items:center;gap:7px;height:30px;padding:0 14px;background:var(--c)}
 .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85)}
 .bar i:nth-child(2){opacity:.7}.bar i:nth-child(3){opacity:.5}
@@ -61,6 +63,17 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display
 @media (max-width:980px){.hero{padding:36px 0 28px}.grid{grid-template-columns:1fr 1fr}.grid.small{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.wrap{padding:20px 16px 36px}.grid,.grid.small{grid-template-columns:1fr}.clock .t{font-size:20px}.brand .bt b{font-size:17px}.brand img{height:40px}}
 @media (prefers-reduced-motion:reduce){.win{animation:none;opacity:1;transform:none}*{transition:none!important}}
+.art.kpi{position:relative;display:block;height:150px;overflow:hidden;background:linear-gradient(180deg,#f7f9fc,#eef2f8)}
+.tick{height:100%}.ti{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 22px;opacity:0;transform:translateY(100%);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.ti.on{opacity:1;transform:none}.ti.out{opacity:0;transform:translateY(-100%)}
+.tick.one .ti{opacity:1;transform:none}
+.tl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cmut)}
+.tv{font-size:34px;font-weight:800;color:var(--cink);letter-spacing:-.01em;line-height:1.05;font-variant-numeric:tabular-nums}.tv small{font-size:16px;font-weight:600;color:var(--cmut);margin-left:2px}
+.tick.one .tv{font-size:38px;color:#c95f00}
+.chip{align-self:flex-start;font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#e9edf4;color:#44516a}
+.chip.ok{background:#dcf3e5;color:#11683a}.chip.wa{background:#fdf0d5;color:#8a5a00}.chip.bd{background:#fde2e0;color:#a32018}
+.dots{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px}.dots i{width:6px;height:6px;border-radius:50%;background:#c7cfdc;transition:background .3s,height .3s}.dots i.on{background:var(--c);height:14px;border-radius:4px}
+a.win:hover .art.kpi>*{transform:none}
 </style>
 </head>
 <body>
@@ -86,18 +99,18 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display
   <div class="sec"><h2>Módulos</h2></div>
   <div class="grid">
     <a class="win" style="--c:#F07506;animation-delay:.05s" href="https://claude.ai/artifact/FngmnPnRRka7mP6qVZwGqV" target="_blank" rel="noopener">
-      <div class="bar"><i></i><i></i><i></i><small>Diario</small></div>
-      <div class="art"><svg viewBox="0 0 220 110"><rect x="10" y="12" width="96" height="86" rx="8" fill="#fff" stroke="#dbe3ef"/><rect x="22" y="64" width="12" height="24" rx="2" fill="#f6b37a"/><rect x="40" y="44" width="12" height="44" rx="2" fill="#F07506"/><rect x="58" y="54" width="12" height="34" rx="2" fill="#f6b37a"/><rect x="76" y="30" width="12" height="58" rx="2" fill="#F07506"/><rect x="116" y="12" width="94" height="40" rx="8" fill="#fff" stroke="#dbe3ef"/><rect x="126" y="24" width="50" height="5" rx="2.5" fill="#33415c"/><rect x="126" y="35" width="70" height="5" rx="2.5" fill="#c3ccda"/><rect x="116" y="58" width="94" height="40" rx="8" fill="#fff" stroke="#dbe3ef"/><circle cx="134" cy="78" r="9" fill="#1c2f55"/><rect x="150" y="70" width="46" height="5" rx="2.5" fill="#33415c"/><rect x="150" y="81" width="34" height="5" rx="2.5" fill="#c3ccda"/></svg></div>
+      <div class="bar"><i></i><i></i><i></i><small>Acumulado al 27-nov</small></div>
+      <div class="art kpi"><div class="tick"><div class="ti"><span class="tl">Metros desarrollados</span><b class="tv">582.2<small> m</small></b><span class="chip bd">75% del plan</span></div><div class="ti"><span class="tl">Metros barrenados</span><b class="tv">15,027.5<small> m</small></b><span class="chip bd">79% del plan</span></div><div class="ti"><span class="tl">Cumplimiento CCRM</span><b class="tv">89.7<small>%</small></b><span class="chip n">2,982 de 3,323 verificaciones</span></div><div class="ti"><span class="tl">Mineral movido</span><b class="tv">90,645<small> t</small></b><span class="chip bd">88% del plan</span></div><div class="ti"><span class="tl">Tepetate movido</span><b class="tv">40,283<small> t</small></b><span class="chip bd">75% del plan</span></div></div><div class="dots"></div></div>
       <div class="body"><h3>Reunión de resultados</h3><p>Seguridad, mantenimiento, desarrollo, barrenación, acarreos y compromisos de la junta diaria.</p><div class="go">Abrir módulo<span class="arr">→</span></div></div>
     </a>
     <a class="win" style="--c:#F07506;animation-delay:.15s" href="https://claude.ai/artifact/W8BTAC5kBxz6ddpwqTCUta" target="_blank" rel="noopener">
-      <div class="bar"><i></i><i></i><i></i><small>USD</small></div>
-      <div class="art"><svg viewBox="0 0 220 110"><rect x="10" y="10" width="200" height="90" rx="8" fill="#fff" stroke="#dbe3ef"/><rect x="22" y="22" width="44" height="5" rx="2.5" fill="#33415c"/><rect x="22" y="32" width="28" height="5" rx="2.5" fill="#c3ccda"/><path d="M22 88 C 50 80 62 60 84 66 S 120 46 140 52 S 176 26 198 30 L198 88 Z" fill="#ffe2c7"/><path d="M22 88 C 50 80 62 60 84 66 S 120 46 140 52 S 176 26 198 30" fill="none" stroke="#F07506" stroke-width="3"/><path d="M22 74 L198 40" stroke="#1c2f55" stroke-width="2" stroke-dasharray="5 5"/><circle cx="198" cy="30" r="5" fill="#F07506"/></svg></div>
+      <div class="bar"><i></i><i></i><i></i><small>Acumulado al 28-nov</small></div>
+      <div class="art kpi"><div class="tick one"><div class="ti"><span class="tl">Ingreso real del mes</span><b class="tv">$3,269,007<small></small></b><span class="chip n">USD · incluye ajustes de estimaciones</span></div></div></div>
       <div class="body"><h3>Ingresos</h3><p>Ingreso diario contra presupuesto COMINVI, estimaciones, metros retenidos y tendencia de cierre.</p><div class="go">Abrir módulo<span class="arr">→</span></div></div>
     </a>
     <a class="win" style="--c:#F07506;animation-delay:.25s" href="https://claude.ai/artifact/8hksjKKCcYep4fsebiJFUz" target="_blank" rel="noopener">
-      <div class="bar"><i></i><i></i><i></i><small>Toneladas</small></div>
-      <div class="art"><svg viewBox="0 0 220 110"><rect x="10" y="10" width="200" height="90" rx="8" fill="#fff" stroke="#dbe3ef"/><path d="M28 74 h70 l10-18 h26 l8 18 h44" fill="none" stroke="#c3ccda" stroke-width="2"/><rect x="40" y="44" width="58" height="26" rx="4" fill="#F07506"/><rect x="98" y="52" width="26" height="18" rx="3" fill="#c95f00"/><path d="M44 44 l8 -14 h36 l10 14" fill="#f9c896"/><circle cx="56" cy="76" r="8" fill="#33415c"/><circle cx="110" cy="76" r="8" fill="#33415c"/><circle cx="56" cy="76" r="3" fill="#fff"/><circle cx="110" cy="76" r="3" fill="#fff"/><rect x="140" y="30" width="56" height="9" rx="4.5" fill="#f6b37a"/><rect x="140" y="46" width="56" height="9" rx="4.5" fill="#33415c"/><circle cx="146" cy="34.5" r="3" fill="#fff"/><circle cx="146" cy="50.5" r="3" fill="#fff"/></svg></div>
+      <div class="bar"><i></i><i></i><i></i><small>Día 27-nov</small></div>
+      <div class="art kpi"><div class="tick"><div class="ti"><span class="tl">Mineral movido</span><b class="tv">3,197.2<small> t</small></b><span class="chip n">Pesaje en tolva · grupo COMINVI</span></div><div class="ti"><span class="tl">Tepetate movido</span><b class="tv">1,454.9<small> t</small></b><span class="chip n">Carga media · grupo COMINVI</span></div><div class="ti"><span class="tl">Anormalidades detectadas</span><b class="tv">2<small> viajes</small></b><span class="chip bd">Pesaje fuera de rango (70–150 % de carga media)</span></div></div><div class="dots"></div></div>
       <div class="body"><h3>Acarreos</h3><p>Control de acarreos de mineral y tepetate por camión, operador, turno y grupo.</p><div class="go">Abrir módulo<span class="arr">→</span></div></div>
     </a>
   </div>
@@ -134,6 +147,12 @@ function tick(){const n=new Date();
   const f=n.toLocaleDateString('es-MX',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('fe').textContent=f.charAt(0).toUpperCase()+f.slice(1);
 }
 tick();setInterval(tick,15000);
+document.querySelectorAll('.tick:not(.one)').forEach((t,k)=>{const it=[...t.children],d=t.parentNode.querySelector('.dots');d.innerHTML=it.map(()=>'<i></i>').join('');const ds=[...d.children];let i=0;
+  const show=n=>{it.forEach((x,j)=>{x.classList.toggle('on',j===n);x.classList.toggle('out',j===(n-1+it.length)%it.length&&j!==n)});ds.forEach((x,j)=>x.classList.toggle('on',j===n))};
+  show(0);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let paused=false;const w=t.closest('.win');w.addEventListener('mouseenter',()=>paused=true);w.addEventListener('mouseleave',()=>paused=false);
+  setTimeout(()=>setInterval(()=>{if(!paused){i=(i+1)%it.length;show(i)}},2800),k*700)});
+
 </script>
 </body>
 </html>
