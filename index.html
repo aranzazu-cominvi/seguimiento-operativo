@@ -27,13 +27,6 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:16p
 h1{font-size:clamp(46px,6.5vw,77px);font-weight:800;letter-spacing:.01em;line-height:1.02;text-wrap:balance}
 h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#ffd2a8 60%,var(--org2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{margin:18px auto 0;font-size:18px;line-height:1.6;color:#c3cde0;max-width:760px;text-wrap:balance}
-.greet{width:100%;max-width:760px;text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.04);backdrop-filter:blur(6px);border-radius:18px;padding:22px 24px}
-.greet .g{font-size:20px;font-weight:600}
-.greet p{color:var(--mut);font-size:14px;margin-top:6px;line-height:1.5}
-.greet .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.greet .stats div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
-.greet .stats b{display:block;font-size:22px}
-.greet .stats span{font-size:11.5px;color:var(--mut)}
 .sec{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 18px}
 .sec h2{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);font-weight:700}
 .sec span{font-size:12.5px;color:var(--mut)}
@@ -88,11 +81,6 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display
       <h1><em>Seguimiento operativo</em></h1>
       <p class="lead">Un lugar para consultar los resultados de operación diaria de unidad Aranzazu</p>
     </div>
-    <div class="greet">
-      <div class="g" id="sal">Bienvenido</div>
-      <p>Selecciona un módulo para abrirlo. Cada módulo se abre en una pestaña nueva y esta plataforma se queda abierta.</p>
-      <div class="stats"><div><b>3</b><span>Módulos activos</span></div><div><b>2</b><span>En desarrollo</span></div><div><b>2</b><span>Disponibles</span></div></div>
-    </div>
   </section>
 
   <div class="sec"><h2>Módulos</h2><span>Clic para abrir</span></div>
@@ -144,8 +132,7 @@ const tz='America/Mexico_City';
 function tick(){const n=new Date();
   document.getElementById('hr').textContent=n.toLocaleTimeString('es-MX',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false});
   const f=n.toLocaleDateString('es-MX',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('fe').textContent=f.charAt(0).toUpperCase()+f.slice(1);
-  const h=+n.toLocaleString('en-US',{timeZone:tz,hour:'numeric',hour12:false});
-  document.getElementById('sal').textContent=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';}
+}
 tick();setInterval(tick,15000);
 </script>
 </body>
