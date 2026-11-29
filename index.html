@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seguimiento operativo · COMINVI</title>
+<style>
+:root{--bg:#0b1529;--bg2:#10203d;--ink:#e9eef7;--mut:#93a3bf;--line:rgba(255,255,255,.08);--org:#F07506;--org2:#ff9a3c;--card:#ffffff;--cink:#14213d;--cmut:#6b7890}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+html{background:#0b1529}
+body{min-height:100vh;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(1200px 700px at 85% -10%,#1b3361 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#2a1a10 0%,transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg));overflow-x:hidden}
+.topo{position:fixed;inset:0;z-index:0;opacity:.18;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:28px 32px 48px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{height:52px;width:auto;filter:drop-shadow(0 4px 14px rgba(240,117,6,.35))}
+.brand .bt{display:flex;flex-direction:column;line-height:1.1}
+.brand .bt b{font-size:22px;letter-spacing:.14em;font-weight:800}
+.brand .bt span{font-size:12px;letter-spacing:.22em;color:var(--mut);text-transform:uppercase;margin-top:4px}
+.clock{text-align:right}
+.clock .t{font-size:26px;font-weight:300;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.clock .d{font-size:12.5px;color:var(--mut);margin-top:2px}
+.hero{padding:54px 0 40px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--org2);font-weight:700}
+.kick:before{content:"";width:34px;height:2px;background:var(--org)}
+h1{font-size:clamp(38px,5.4vw,64px);font-weight:800;letter-spacing:.01em;line-height:1.02;margin-top:16px}
+h1 em{font-style:normal;background:linear-gradient(90deg,#fff,#ffd2a8 60%,var(--org2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:18px;font-size:16.5px;line-height:1.6;color:#c3cde0;max-width:620px}
+.greet{border:1px solid var(--line);background:rgba(255,255,255,.04);backdrop-filter:blur(6px);border-radius:18px;padding:22px 24px}
+.greet .g{font-size:20px;font-weight:600}
+.greet p{color:var(--mut);font-size:14px;margin-top:6px;line-height:1.5}
+.greet .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.greet .stats div{background:rgba(255,255,255,.05);border-radius:12px;padding:10px 12px}
+.greet .stats b{display:block;font-size:22px}
+.greet .stats span{font-size:11.5px;color:var(--mut)}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 18px}
+.sec h2{font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.sec span{font-size:12.5px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid.small{grid-template-columns:repeat(4,1fr);margin-top:24px}
+.win{position:relative;display:flex;flex-direction:column;background:var(--card);color:var(--cink);border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 18px 40px -18px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.04);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;opacity:0;transform:translateY(18px);animation:in .7s cubic-bezier(.2,.8,.2,1) forwards}
+a.win:hover{transform:translateY(-6px);box-shadow:0 28px 60px -20px rgba(0,0,0,.75),0 0 0 2px var(--c)}
+a.win:focus-visible{outline:3px solid var(--org2);outline-offset:3px}
+@keyframes in{to{opacity:1;transform:none}}
+.bar{display:flex;align-items:center;gap:7px;height:30px;padding:0 14px;background:var(--c)}
+.bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.85)}
+.bar i:nth-child(2){opacity:.7}.bar i:nth-child(3){opacity:.5}
+.bar small{margin-left:auto;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.92);font-weight:700}
+.art{height:150px;background:linear-gradient(180deg,#f6f8fc,#eef2f8);border-bottom:1px solid #e6ebf3;display:flex;align-items:center;justify-content:center}
+.art svg{width:82%;height:76%}
+.body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h3{font-size:19px;font-weight:700}
+.body p{font-size:13.5px;line-height:1.5;color:var(--cmut);flex:1}
+.go{display:flex;align-items:center;justify-content:space-between;margin-top:6px;font-size:13px;font-weight:700;color:var(--c)}
+.go .arr{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);transition:transform .25s}
+a.win:hover .go .arr{transform:translateX(4px)}
+.small .art{height:96px}.small .body{padding:14px 16px 16px}.small .body h3{font-size:16px}.small .body p{font-size:12.5px}
+.win.soon{background:rgba(255,255,255,.92)}
+.win.soon .art{filter:grayscale(.35)}
+.tag{align-self:flex-start;display:inline-block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;padding:4px 9px;border-radius:999px;background:#fff3e6;color:#b85a00}
+.win.free{background:transparent;border:1.5px dashed rgba(255,255,255,.22);box-shadow:none;color:var(--ink)}
+.win.free .bar{background:rgba(255,255,255,.06)}.win.free .bar i{background:rgba(255,255,255,.3)}
+.win.free .art{background:transparent;border-bottom:1.5px dashed rgba(255,255,255,.12)}
+.win.free p{color:var(--mut)}
+.plus{width:46px;height:46px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:26px;color:rgba(255,255,255,.55)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+@media (max-width:980px){.hero{grid-template-columns:1fr;padding:36px 0 28px}.grid{grid-template-columns:1fr 1fr}.grid.small{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.wrap{padding:20px 16px 36px}.grid,.grid.small{grid-template-columns:1fr}.clock .t{font-size:20px}.brand .bt b{font-size:17px}.brand img{height:40px}}
+@media (prefers-reduced-motion:reduce){.win{animation:none;opacity:1;transform:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="topo" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1600 1000"><g fill="none" stroke="#8fb2ff" stroke-width="1">
+<path d="M-50 820 C 250 700 420 900 720 780 S 1200 600 1650 720"/><path d="M-50 760 C 260 640 430 840 730 720 S 1210 540 1650 660"/><path d="M-50 700 C 270 580 440 780 740 660 S 1220 480 1650 600"/><path d="M-50 640 C 280 520 450 720 750 600 S 1230 420 1650 540"/>
+<path d="M-50 330 C 200 260 380 380 640 300 S 1100 160 1650 260"/><path d="M-50 270 C 210 200 390 320 650 240 S 1110 100 1650 200"/><path d="M-50 210 C 220 140 400 260 660 180 S 1120 40 1650 140"/>
+<ellipse cx="1260" cy="420" rx="160" ry="70"/><ellipse cx="1260" cy="420" rx="110" ry="46"/><ellipse cx="1260" cy="420" rx="60" ry="24"/>
+<ellipse cx="300" cy="470" rx="130" ry="56"/><ellipse cx="300" cy="470" rx="80" ry="32"/></g></svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><img alt="COMINVI" src="assets/logo-cominvi.png"><div class="bt"><b>COMINVI</b><span>Contratista minera</span></div></div>
+    <div class="clock"><div class="t" id="hr">--:--</div><div class="d" id="fe"></div></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="kick">Plataforma</div>
+      <h1><em>Seguimiento operativo</em></h1>
+      <p class="lead">Un solo lugar para consultar los resultados de la operación: reunión diaria, ingresos frente a presupuesto, acarreos y, muy pronto, costos y consumo de diésel.</p>
+    </div>
+    <div class="greet">
+      <div class="g" id="sal">Bienvenido</div>
+      <p>Selecciona un módulo para abrirlo. Cada módulo se abre en una pestaña nueva y esta plataforma se queda abierta.</p>
+      <div class="stats"><div><b>3</b><span>Módulos activos</span></div><div><b>2</b><span>En desarrollo</span></div><div><b>2</b><span>Disponibles</span></div></div>
+    </div>
+  </section>
+
+  <div class="sec"><h2>Módulos</h2><span>Clic para abrir</span></div>
+  <div class="grid">
+    <a class="win" style="--c:#2e5aac;animation-delay:.05s" href="https://claude.ai/artifact/FngmnPnRRka7mP6qVZwGqV" target="_blank" rel="noopener">
+      <div class="bar"><i></i><i></i><i></i><small>Diario</small></div>
+      <div class="art"><svg viewBox="0 0 220 110"><rect x="10" y="12" width="96" height="86" rx="8" fill="#fff" stroke="#dbe3ef"/><rect x="22" y="64" width="12" height="24" rx="2" fill="#5fc4cf"/><rect x="40" y="44" width="12" height="44" rx="2" fill="#ee5b4f"/><rect x="58" y="54" width="12" height="34" rx="2" fill="#5fc4cf"/><rect x="76" y="30" width="12" height="58" rx="2" fill="#ee5b4f"/><rect x="116" y="12" width="94" height="40" rx="8" fill="#fff" stroke="#dbe3ef"/><rect x="126" y="24" width="50" height="5" rx="2.5" fill="#33415c"/><rect x="126" y="35" width="70" height="5" rx="2.5" fill="#c3ccda"/><rect x="116" y="58" width="94" height="40" rx="8" fill="#fff" stroke="#dbe3ef"/><circle cx="134" cy="78" r="9" fill="#2e5aac"/><rect x="150" y="70" width="46" height="5" rx="2.5" fill="#33415c"/><rect x="150" y="81" width="34" height="5" rx="2.5" fill="#c3ccda"/></svg></div>
+      <div class="body"><h3>Reunión de resultados</h3><p>Seguridad, mantenimiento, desarrollo, barrenación, acarreos y compromisos de la junta diaria.</p><div class="go">Abrir módulo<span class="arr">→</span></div></div>
+    </a>
+    <a class="win" style="--c:#F07506;animation-delay:.15s" href="https://claude.ai/artifact/W8BTAC5kBxz6ddpwqTCUta" target="_blank" rel="noopener">
+      <div class="bar"><i></i><i></i><i></i><small>USD</small></div>
+      <div class="art"><svg viewBox="0 0 220 110"><rect x="10" y="10" width="200" height="90" rx="8" fill="#fff" stroke="#dbe3ef"/><rect x="22" y="22" width="44" height="5" rx="2.5" fill="#33415c"/><rect x="22" y="32" width="28" height="5" rx="2.5" fill="#c3ccda"/><path d="M22 88 C 50 80 62 60 84 66 S 120 46 140 52 S 176 26 198 30 L198 88 Z" fill="#ffe2c7"/><path d="M22 88 C 50 80 62 60 84 66 S 120 46 140 52 S 176 26 198 30" fill="none" stroke="#F07506" stroke-width="3"/><path d="M22 74 L198 40" stroke="#2e5aac" stroke-width="2" stroke-dasharray="5 5"/><circle cx="198" cy="30" r="5" fill="#F07506"/></svg></div>
+      <div class="body"><h3>Ingresos</h3><p>Ingreso diario contra presupuesto COMINVI, estimaciones, metros retenidos y tendencia de cierre.</p><div class="go">Abrir módulo<span class="arr">→</span></div></div>
+    </a>
+    <a class="win" style="--c:#14894a;animation-delay:.25s" href="https://claude.ai/artifact/8hksjKKCcYep4fsebiJFUz" target="_blank" rel="noopener">
+      <div class="bar"><i></i><i></i><i></i><small>Toneladas</small></div>
+      <div class="art"><svg viewBox="0 0 220 110"><rect x="10" y="10" width="200" height="90" rx="8" fill="#fff" stroke="#dbe3ef"/><path d="M28 74 h70 l10-18 h26 l8 18 h44" fill="none" stroke="#c3ccda" stroke-width="2"/><rect x="40" y="44" width="58" height="26" rx="4" fill="#14894a"/><rect x="98" y="52" width="26" height="18" rx="3" fill="#0f6b39"/><path d="M44 44 l8 -14 h36 l10 14" fill="#8fd3a7"/><circle cx="56" cy="76" r="8" fill="#33415c"/><circle cx="110" cy="76" r="8" fill="#33415c"/><circle cx="56" cy="76" r="3" fill="#fff"/><circle cx="110" cy="76" r="3" fill="#fff"/><rect x="140" y="30" width="56" height="9" rx="4.5" fill="#5fc4cf"/><rect x="140" y="46" width="56" height="9" rx="4.5" fill="#33415c"/><circle cx="146" cy="34.5" r="3" fill="#fff"/><circle cx="146" cy="50.5" r="3" fill="#fff"/></svg></div>
+      <div class="body"><h3>Acarreos</h3><p>Control de acarreos de mineral y tepetate por camión, operador, turno y grupo.</p><div class="go">Abrir módulo<span class="arr">→</span></div></div>
+    </a>
+  </div>
+
+  <div class="grid small">
+    <div class="win soon" style="--c:#7a4fb5;animation-delay:.35s" aria-disabled="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="art"><svg viewBox="0 0 220 80"><rect x="30" y="12" width="160" height="56" rx="8" fill="#fff" stroke="#dbe3ef"/><rect x="44" y="24" width="60" height="6" rx="3" fill="#7a4fb5"/><rect x="44" y="38" width="100" height="5" rx="2.5" fill="#c3ccda"/><rect x="44" y="50" width="80" height="5" rx="2.5" fill="#c3ccda"/><circle cx="168" cy="40" r="14" fill="none" stroke="#7a4fb5" stroke-width="5" stroke-dasharray="60 30"/></svg></div>
+      <div class="body"><span class="tag">Próximamente</span><h3>Costos incurridos</h3><p>Costo real contra presupuesto por concepto.</p></div>
+    </div>
+    <div class="win soon" style="--c:#c2185b;animation-delay:.42s" aria-disabled="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="art"><svg viewBox="0 0 220 80"><rect x="84" y="14" width="36" height="54" rx="6" fill="#fff" stroke="#dbe3ef" stroke-width="2"/><rect x="90" y="36" width="24" height="26" rx="3" fill="#c2185b" opacity=".85"/><path d="M120 24 h10 a6 6 0 0 1 6 6 v24 a4 4 0 0 0 8 0 v-20" fill="none" stroke="#33415c" stroke-width="3"/><rect x="88" y="20" width="28" height="9" rx="2" fill="#33415c"/></svg></div>
+      <div class="body"><span class="tag">Próximamente</span><h3>Consumo de diésel</h3><p>Litros por equipo, turno y rendimiento.</p></div>
+    </div>
+    <div class="win free" style="--c:#fff;animation-delay:.49s" aria-disabled="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="art"><div class="plus">+</div></div>
+      <div class="body"><h3>Disponible</h3><p>Espacio para un nuevo módulo.</p></div>
+    </div>
+    <div class="win free" style="--c:#fff;animation-delay:.56s" aria-disabled="true">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="art"><div class="plus">+</div></div>
+      <div class="body"><h3>Disponible</h3><p>Espacio para un nuevo módulo.</p></div>
+    </div>
+  </div>
+
+  <footer><span>COMINVI · Seguimiento operativo</span><span>Supervisión de Procesos</span></footer>
+</div>
+<script>
+const tz='America/Mexico_City';
+function tick(){const n=new Date();
+  document.getElementById('hr').textContent=n.toLocaleTimeString('es-MX',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false});
+  const f=n.toLocaleDateString('es-MX',{timeZone:tz,weekday:'long',day:'numeric',month:'long',year:'numeric'});document.getElementById('fe').textContent=f.charAt(0).toUpperCase()+f.slice(1);
+  const h=+n.toLocaleString('en-US',{timeZone:tz,hour:'numeric',hour12:false});
+  document.getElementById('sal').textContent=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';}
+tick();setInterval(tick,15000);
+</script>
+</body>
+</html>
