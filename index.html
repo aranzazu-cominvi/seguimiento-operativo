@@ -60,8 +60,8 @@ a.win:hover .go .arr{transform:translateX(4px)}
 .win.free p{color:var(--mut)}
 .plus{width:46px;height:46px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.35);display:grid;place-items:center;font-size:26px;color:rgba(255,255,255,.55)}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
-@media (max-width:980px){.hero{padding:36px 0 28px}.grid{grid-template-columns:1fr 1fr}.grid.small{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.wrap{padding:20px 16px 36px}.grid,.grid.small{grid-template-columns:1fr}.clock .t{font-size:20px}.brand .bt b{font-size:17px}.brand img{height:40px}}
+@media (max-width:980px){.hero{padding:36px 0 28px}.grid:not(.small)>.win:nth-child(3){grid-column:1/-1}.grid{grid-template-columns:1fr 1fr}.grid.small{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid:not(.small)>.win:nth-child(3){grid-column:auto}.wrap{padding:20px 16px 36px}.grid,.grid.small{grid-template-columns:1fr}.clock .t{font-size:20px}.brand .bt b{font-size:17px}.brand img{height:40px}}
 @media (prefers-reduced-motion:reduce){.win{animation:none;opacity:1;transform:none}*{transition:none!important}}
 .art.kpi{position:relative;display:block;height:150px;overflow:hidden;background:linear-gradient(180deg,#f7f9fc,#eef2f8)}
 .tick{height:100%}.ti{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 22px;opacity:0;transform:translateY(100%);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
@@ -105,7 +105,7 @@ a.win:hover .art.kpi>*{transform:none}
     </a>
     <a class="win" style="--c:#F07506;animation-delay:.15s" href="https://claude.ai/artifact/W8BTAC5kBxz6ddpwqTCUta" target="_blank" rel="noopener">
       <div class="bar"><i></i><i></i><i></i><small>Acumulado al 28-nov</small></div>
-      <div class="art kpi"><div class="tick"><div class="ti"><span class="tl">Ingreso real del mes</span><b class="tv">$3,269,007<span class="arw dn" aria-label="Por debajo del presupuesto">▼</span></b><span class="chip bd">84% del presupuesto al 28-nov</span></div><div class="ti"><span class="tl">Ingreso presupuesto al 28-nov</span><b class="tv">$3,912,320</b><span class="chip n">Presupuesto COMINVI prorrateado (mes $4,191,771)</span></div><div class="ti"><span class="tl">Diferencia contra presupuesto</span><b class="tv">−$643,312<span class="arw dn" aria-label="Por debajo del presupuesto">▼</span></b><span class="chip bd">Por debajo del presupuesto</span></div></div><div class="dots"></div></div></div>
+      <div class="art kpi"><div class="tick"><div class="ti"><span class="tl">Ingreso real del mes</span><b class="tv">$3,269,007<span class="arw dn" aria-label="Por debajo del presupuesto">▼</span></b><span class="chip bd">84% del presupuesto al 28-nov</span></div><div class="ti"><span class="tl">Ingreso presupuesto al 28-nov</span><b class="tv">$3,912,320</b><span class="chip n">Presupuesto COMINVI prorrateado (mes $4,191,771)</span></div><div class="ti"><span class="tl">Diferencia contra presupuesto</span><b class="tv">−$643,312<span class="arw dn" aria-label="Por debajo del presupuesto">▼</span></b><span class="chip bd">Por debajo del presupuesto</span></div></div><div class="dots"></div></div>
       <div class="body"><h3>Ingresos</h3><p>Ingreso diario contra presupuesto COMINVI, estimaciones, metros retenidos y tendencia de cierre.</p><div class="go">Abrir módulo<span class="arr">→</span></div></div>
     </a>
     <a class="win" style="--c:#F07506;animation-delay:.25s" href="https://claude.ai/artifact/8hksjKKCcYep4fsebiJFUz" target="_blank" rel="noopener">
