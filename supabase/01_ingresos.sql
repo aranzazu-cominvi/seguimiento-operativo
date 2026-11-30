@@ -34,6 +34,20 @@ create table if not exists ingresos.retenidos (
   updated_at timestamptz not null default now()
 );
 
+create table if not exists ingresos.movimientos (
+  id text primary key,
+  mes text not null,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists ingresos.conciliaciones (
+  id text primary key,
+  mes text not null,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
 create table if not exists ingresos.catalogo (
   id text primary key,                 -- 'obras'
   data jsonb not null,
@@ -47,7 +61,7 @@ begin new.updated_at = now(); return new; end $$;
 do $$
 declare t text;
 begin
-  foreach t in array array['meses','dias','estimaciones','retenidos','catalogo'] loop
+  foreach t in array array['meses','dias','estimaciones','retenidos','movimientos','conciliaciones','catalogo'] loop
     execute format('drop trigger if exists touch_%1$s on ingresos.%1$s', t);
     execute format('create trigger touch_%1$s before update on ingresos.%1$s for each row execute function ingresos.touch()', t);
   end loop;
@@ -69,13 +83,13 @@ $$;
 -- Permisos: todos leen, solo editores escriben.
 grant usage on schema ingresos to anon, authenticated;
 grant select on all tables in schema ingresos to anon, authenticated;
-grant insert, update, delete on ingresos.meses, ingresos.dias, ingresos.estimaciones, ingresos.retenidos, ingresos.catalogo to authenticated;
+grant insert, update, delete on ingresos.meses, ingresos.dias, ingresos.estimaciones, ingresos.retenidos, ingresos.movimientos, ingresos.conciliaciones, ingresos.catalogo to authenticated;
 grant execute on function ingresos.es_editor() to anon, authenticated;
 
 do $$
 declare t text;
 begin
-  foreach t in array array['meses','dias','estimaciones','retenidos','catalogo'] loop
+  foreach t in array array['meses','dias','estimaciones','retenidos','movimientos','conciliaciones','catalogo'] loop
     execute format('alter table ingresos.%I enable row level security', t);
     execute format('drop policy if exists leer on ingresos.%I', t);
     execute format('create policy leer on ingresos.%I for select to anon, authenticated using (true)', t);
@@ -91,7 +105,7 @@ alter table ingresos.editores enable row level security;
 do $$
 declare t text;
 begin
-  foreach t in array array['meses','dias','estimaciones','retenidos','catalogo'] loop
+  foreach t in array array['meses','dias','estimaciones','retenidos','movimientos','conciliaciones','catalogo'] loop
     begin
       execute format('alter publication supabase_realtime add table ingresos.%I', t);
     exception when duplicate_object then null;
