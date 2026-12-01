@@ -236,6 +236,37 @@ function bindImport(){const b=document.getElementById('impGo');if(!b)return;b.on
     n.textContent=`Listo: ${tot} documentos importados.`;toast('Respaldo importado')}
   catch(e){n.textContent='No se pudo importar: '+(e.code==='invalid_argument'?'tu usuario no está en la lista de editores.':e.message)}
   b.disabled=false}}
+/* Importar obras de desarrollo del mes (fecha, turno, obra, metros[, clave]) */
+const MESES3={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,oct:10,nov:11,dic:12};
+function obParse(txt){const m=S.mes;if(!m)return{err:'Selecciona un mes'};const out=[],bad=[];
+  for(const ln of String(txt).split(/\r?\n/)){const c=ln.split('\t').map(x=>x.trim());if(c.filter(Boolean).length<4)continue;
+    let f=c[0],d=null;let r=f.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(r)d=r[0];else{r=f.toLowerCase().match(/^(\d{1,2})[-\/ ]([a-z]{3})/);if(r&&MESES3[r[2]]){d=`${m.id}-${String(+r[1]).padStart(2,'0')}`;if(MESES3[r[2]]!==+m.id.slice(5))d=null}}
+    const L=+String(c[3]).replace(',','.');if(!d||!c[2]||!(L>0)){bad.push(ln);continue}
+    out.push({fecha:d,turno:+c[1]||1,obra:c[2],long:L,key:c[4]||S.obrasMap[nkey(c[2])]?.key||''})}
+  return{rows:out,bad}}
+function obPlan(P){const by={};for(const o of P.rows)(by[o.fecha]=by[o.fecha]||[]).push(o);
+  const dias=S.dias.map(x=>JSON.parse(JSON.stringify(x)));const res=[];
+  for(const[f,L]of Object.entries(by).sort()){let nd=dias.find(x=>x.fecha===f);if(!nd){nd={fecha:f,mes:S.mes.id,valores:{},fuente:{},manual:[]};dias.push(nd)}
+    const antes=+nd.valores?.des||0;nd.obras=L.map(o=>({obra:o.obra,turno:o.turno,long:o.long,key:o.key}));nd.valores=nd.valores||{};nd.fuente=nd.fuente||{};nd.manual=nd.manual||[];
+    nd.valores.des=+sum(L,'long').toFixed(3);nd.fuente.des='manual';if(!nd.manual.includes('des'))nd.manual.push('des');
+    res.push({fecha:f,antes,despues:nd.valores.des,n:L.length,sin:L.filter(o=>!o.key).map(o=>o.obra),est:estLock(f,'des'),doc:nd})}
+  const corte=S.corte;const D0=S.dias;S.corte=S.mes.dias;const r0=calc();S.dias=dias;const r1=calc();S.dias=D0;S.corte=corte;
+  return{res,real0:r0.real,real1:r1.real}}
+function importObrasHTML(){const X=S.obImp||{};return`<div class="panel edit"><h2>Importar obras de desarrollo del mes</h2>
+  <p class="note">Pega columnas separadas por tabulador (copiadas de Excel): <b>fecha · turno · obra · metros</b> y, opcional, <b>clave tipo_clase</b>. Reemplaza las obras de cada día que aparezca. En días con estimación las obras se guardan, pero el ingreso del concepto no cambia: el ajuste de la estimación compensa.</p>
+  <textarea id="obTxt" rows="5" style="width:100%;font:12px monospace">${esc(X.txt||'')}</textarea>
+  <div class="row" style="margin-top:8px"><button class="sec" id="obPrev">Vista previa</button>${X.plan?'<button class="acc" id="obGo">Aplicar</button>':''}<span class="note">${esc(X.msg||'')}</span></div>
+  ${X.plan?`<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Día</th><th>Obras</th><th>Metros antes</th><th>Metros nuevos</th><th>Estimación</th><th>Sin clasificar</th></tr></thead><tbody>${X.plan.res.map(r=>`<tr><td>${esc(r.fecha.slice(8))}</td><td>${r.n}</td><td>${fm(r.antes,2)}</td><td><b>${fm(r.despues,2)}</b></td><td>${r.est?'Sí · ingreso sin cambio':'—'}</td><td>${esc(r.sin.join(', '))}</td></tr>`).join('')}</tbody></table></div>
+  <p style="margin-top:8px">Ingreso real al cierre del mes: <b>${fmon(X.plan.real0)}</b> → <b>${fmon(X.plan.real1)}</b> (${X.plan.real1-X.plan.real0>=0?'+':''}${fmon(X.plan.real1-X.plan.real0)})</p>`:''}
+  ${X.bad&&X.bad.length?`<p class="note" style="color:#c62828">Renglones no leídos (${X.bad.length}): ${esc(X.bad.slice(0,5).join(' | '))}</p>`:''}</div>`}
+function bindImportObras(){const p=document.getElementById('obPrev');if(!p)return;
+  p.onclick=()=>{const txt=document.getElementById('obTxt').value;const P=obParse(txt);if(P.err){S.obImp={txt,msg:P.err};render(true);return}
+    const plan=obPlan(P);S.obImp={txt,plan,bad:P.bad,msg:`${P.rows.length} obras en ${plan.res.length} días`};render(true)};
+  const g=document.getElementById('obGo');if(g)g.onclick=async()=>{const X=S.obImp;g.disabled=true;let ok=0;
+    for(const r of X.plan.res){if(await save('dias/'+r.fecha,r.doc))ok++;else break}
+    const mp=clone(S.obrasMap);let ch=false;for(const r of X.plan.res)for(const o of r.doc.obras)if(o.key&&mp[nkey(o.obra)]?.key!==o.key){mp[nkey(o.obra)]={obra:o.obra,key:o.key};ch=true}
+    if(ch)await save('catalogo/obras',{map:mp});
+    S.obImp={msg:`Listo: ${ok} de ${X.plan.res.length} días guardados.`};toast('Obras importadas');render(true)}}
 
 
 const $=s=>document.querySelector(s);
@@ -361,6 +392,7 @@ function render(force){
   if(!S.mes&&v!=='presupuesto'){$('#app').innerHTML=`<div class="panel"><h2>Todavía no hay meses configurados</h2><p>${owner?'Crea el primer mes o importa el respaldo en <a href="#presupuesto">Presupuesto</a>.':'El responsable aún no ha cargado información.'}</p></div>`;return}
   ({resumen:vResumen,captura:vCaptura,retenidos:vRet,conciliaciones:vConc,presupuesto:vPpto,cargar:vCargar})[v]();
   if(v==='presupuesto'&&owner){$('#app').insertAdjacentHTML('beforeend',importHTML());bindImport()}
+  if(v==='captura'&&owner&&S.mes){$('#app').insertAdjacentHTML('beforeend',importObrasHTML());bindImportObras()}
   if(v==='presupuesto'&&owner){const X=S.exp||{};$('#app').insertAdjacentHTML('beforeend',`<div class="panel edit"><h2>Respaldo de datos</h2><p class="note">Copia todos los datos en un texto que puedes guardar como respaldo o volver a importar.</p><div class="row"><button class="acc" id="expGo">Copiar respaldo</button><span class="note">${esc(X.msg||'')}</span></div>${X.txt?`<textarea id="expTxt" rows="4" style="width:100%;font:12px monospace;margin-top:8px" readonly>${esc(X.txt)}</textarea>`:''}</div>`);
     $('#expGo').onclick=async()=>{S.exp={msg:'Preparando…'};render(true);const out={};
       try{for(const c of ['meses','dias','estimaciones','retenidos','movimientos','conciliaciones','catalogo']){out[c]=await new Promise((res,rej)=>{let u=null,done=false;u=db.collection(c).onSnapshot(sn=>{if(done)return;done=true;res(sn.docs.map(d=>({id:d.id,data:d.data()})));setTimeout(()=>{try{u&&u()}catch(_){}},0)},rej)})}
